@@ -187,18 +187,7 @@ const CollegeManagement = () => {
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
-            {systemNode && (
-              <button
-                className="btn h-11 px-6 flex items-center gap-2 border border-[var(--border)] hover:bg-slate-100 text-[var(--text-secondary)]"
-                onClick={() => setViewingCollege(systemNode)}
-              >
-                <FontAwesomeIcon
-                  icon={faUserShield}
-                  className="text-[var(--primary)]"
-                />
-                <span className="hidden lg:inline">System Profile</span>
-              </button>
-            )}
+
             {isManagePage && (
               <button
                 className="btn btn-primary h-11 px-6 flex items-center gap-2"

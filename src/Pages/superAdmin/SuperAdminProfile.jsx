@@ -31,6 +31,21 @@ const SuperAdminProfile = () => {
     confirmPassword: "",
   });
 
+  const [photoPreview, setPhotoPreview] = useState(null);
+  const [photoFile, setPhotoFile] = useState(null);
+
+  const handlePhotoChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setPhotoFile(file);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPhotoPreview(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -43,15 +58,29 @@ const SuperAdminProfile = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      const data = await api.put("/auth/update-profile", formData);
-      if (data.success) {
+      const form = new FormData();
+      form.append("username", formData.username);
+      form.append("email", formData.email);
+      form.append("contactNumber", formData.contactNumber);
+      if (photoFile) {
+        form.append("photo", photoFile);
+      }
+
+      const response = await api.put("/auth/update-profile", form, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+
+      if (response.success) {
         toast.success("Profile updated successfully");
-        const updatedUser = { ...user, ...data.user };
+        const updatedUser = { ...user, ...response.user };
         localStorage.setItem("user", JSON.stringify(updatedUser));
         updateUser(updatedUser);
+        setPhotoFile(null);
       }
     } catch (error) {
-      toast.error(error.response?.data?.message || "Failed to update profile");
+      toast.error(error.message || "Failed to update profile");
     } finally {
       setLoading(false);
     }
@@ -103,12 +132,15 @@ const SuperAdminProfile = () => {
 
               <div className="relative w-32 h-32 mb-6 group">
                 <div className="w-full h-full rounded-full overflow-hidden border-4 border-amber-500/20 shadow-2xl bg-gradient-to-br from-amber-400 to-amber-600 ring-4 ring-white/5 flex items-center justify-center">
-                  {formData.photo ? (
+                  {photoPreview || formData.photo ? (
                     <img
                       src={
-                        formData.photo.startsWith("http")
+                        photoPreview ||
+                        (formData.photo.startsWith("http")
                           ? formData.photo
-                          : `/uploads/${formData.photo}`
+                          : formData.photo.startsWith("/uploads/")
+                            ? formData.photo
+                            : `/uploads/${formData.photo}`)
                       }
                       alt="Profile"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
@@ -120,12 +152,18 @@ const SuperAdminProfile = () => {
                     />
                   )}
                 </div>
-                <div className="absolute inset-0 rounded-full bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center cursor-pointer backdrop-blur-[2px]">
+                <label className="absolute inset-0 rounded-full bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center cursor-pointer backdrop-blur-[2px]">
                   <FontAwesomeIcon
                     icon={faCamera}
                     className="text-white text-2xl transform translate-y-2 group-hover:translate-y-0 transition-transform"
                   />
-                </div>
+                  <input
+                    type="file"
+                    className="hidden"
+                    accept="image/*"
+                    onChange={handlePhotoChange}
+                  />
+                </label>
               </div>
 
               <h2 className="text-2xl font-black text-white tracking-tight">

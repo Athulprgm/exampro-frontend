@@ -92,21 +92,25 @@ const Topbar = () => {
 
             <div className="relative">
               <div className="h-10 w-10 overflow-hidden rounded-full border-2 border-[var(--border)] bg-[var(--card)] p-0.5 group-hover:border-[var(--primary)] transition-all shadow-[var(--shadow-soft)] flex items-center justify-center ring-2 ring-transparent group-hover:ring-[var(--primary)]/20">
-                {user?.role === "superadmin" ? (
+                {user?.photo ? (
+                  <img
+                    src={
+                      user.photo.startsWith("http")
+                        ? user.photo
+                        : user.photo.startsWith("/uploads/")
+                          ? user.photo
+                          : `/uploads/${user.photo}`
+                    }
+                    alt="Profile"
+                    className="w-full h-full rounded-full object-cover"
+                  />
+                ) : user?.role === "superadmin" ? (
                   <div className="w-full h-full bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-black text-xs">
                     <FontAwesomeIcon icon={faUserShield} />
                   </div>
                 ) : (
                   <img
-                    src={
-                      user?.photo
-                        ? user.photo.startsWith("http")
-                          ? user.photo
-                          : user.photo.startsWith("/uploads/")
-                            ? user.photo
-                            : `/uploads/${user.photo}`
-                        : `https://ui-avatars.com/api/?name=${collegeName || user?.username}&background=random&color=fff&bold=true`
-                    }
+                    src={`https://ui-avatars.com/api/?name=${collegeName || user?.username}&background=random&color=fff&bold=true`}
                     alt="Profile"
                     className="w-full h-full rounded-full object-cover"
                   />

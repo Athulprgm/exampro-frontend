@@ -6,7 +6,6 @@ import TheaterSeatMap from "../../components/SeatMap/TheaterSeatMap";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faChair,
-  faFileCsv,
   faSearch,
   faUser,
   faIdCard,
@@ -15,6 +14,7 @@ import {
   faCheckCircle,
   faTimesCircle,
   faUserCheck,
+  faPrint,
 } from "@fortawesome/free-solid-svg-icons";
 
 /* ─────────────────────────────────────────────
@@ -435,38 +435,131 @@ const SeatVerification = () => {
   const assignedCount = allSeatsFlat.filter((s) => s.student).length;
   const totalCount = allSeatsFlat.length;
 
-  const downloadCSV = (hall) => {
-    const headers = [
-      "Seat ID",
-      "Student Name",
-      "Register Number",
-      "Department",
-      "Subject",
-      "Email",
-    ];
-    const rows = (hall.seats || [])
-      .filter((s) => s.student)
-      .map((s) => [
-        s.seatId,
-        s.student.username || s.student.name || "N/A",
-        s.student.registerNumber || s.student.regNo || "N/A",
-        s.student.department || "N/A",
-        s.student.subject || "N/A",
-        s.student.email || "N/A",
-      ]);
+  const handlePrint = (hall) => {
+    const printWindow = window.open("", "_blank");
+    const allocatedSeats = (hall.seats || []).filter((s) => s.student);
+    const origin = window.location.origin;
 
-    const csvContent = [
-      headers.join(","),
-      ...rows.map((r) => r.join(",")),
-    ].join("\n");
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-    const link = document.createElement("a");
-    link.setAttribute("href", URL.createObjectURL(blob));
-    link.setAttribute("download", `Students_Hall_${hall.name}.csv`);
-    link.style.visibility = "hidden";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    const html = `
+      <html>
+        <head>
+          <title>Student Seat Allocation - ${hall.name}</title>
+          <style>
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+            body { 
+              font-family: 'Inter', sans-serif; 
+              padding: 40px; 
+              color: #1a1a1a;
+              background: #fff;
+            }
+            .header { 
+              text-align: center; 
+              margin-bottom: 40px; 
+              border-bottom: 2px solid #eee;
+              padding-bottom: 20px;
+            }
+            .header h1 { margin: 0; font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+            .header p { margin: 5px 0 0; color: #666; font-weight: 600; font-size: 14px; }
+            .grid { 
+              display: grid; 
+              grid-template-columns: repeat(2, 1fr); 
+              gap: 20px; 
+            }
+            .student-card {
+              border: 1px solid #eee;
+              border-radius: 12px;
+              padding: 15px;
+              display: flex;
+              align-items: center;
+              gap: 15px;
+              page-break-inside: avoid;
+            }
+            .avatar {
+              width: 70px;
+              height: 70px;
+              border-radius: 10px;
+              object-fit: cover;
+              background: #f5f5f5;
+              border: 1px solid #eee;
+            }
+            .info { flex: 1; }
+            .info h3 { margin: 0; font-size: 14px; font-weight: 700; color: #000; }
+            .info p { margin: 2px 0; font-size: 11px; color: #666; font-weight: 500; }
+            .seat-tag {
+              background: #f0f7ff;
+              color: #2563eb;
+              padding: 4px 8px;
+              border-radius: 6px;
+              font-size: 10px;
+              font-weight: 800;
+              text-transform: uppercase;
+              display: inline-block;
+              margin-top: 5px;
+              border: 1px solid #dbeafe;
+            }
+            @media print {
+              body { padding: 0; }
+              .header { margin-bottom: 20px; }
+              .grid { gap: 10px; }
+              .student-card { border-color: #ddd; -webkit-print-color-adjust: exact; }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <h1>Seat Allocation List</h1>
+            <p>Hall / Room: ${hall.name} | Total Students: ${allocatedSeats.length}</p>
+          </div>
+          <div class="grid">
+            ${allocatedSeats
+              .map((s) => {
+                const student = s.student;
+                let photoPath = student.photo;
+                let imgSrc = "";
+
+                if (photoPath) {
+                  if (photoPath.startsWith("http")) {
+                    imgSrc = photoPath;
+                  } else {
+                    const cleanPath = photoPath.startsWith("/uploads/")
+                      ? photoPath.replace("/uploads/", "")
+                      : photoPath;
+                    imgSrc = `${origin}/uploads/${cleanPath}`;
+                  }
+                } else {
+                  imgSrc =
+                    "https://ui-avatars.com/api/?name=" +
+                    encodeURIComponent(student.username || "Student") +
+                    "&background=random";
+                }
+
+                return `
+                <div class="student-card">
+                  <img src="${imgSrc}" class="avatar" />
+                  <div class="info">
+                    <h3>${student.username || student.name}</h3>
+                    <p>Reg No: <strong>${student.registerNumber || student.regNo || "N/A"}</strong></p>
+                    <p>Dept: ${student.department || "N/A"}</p>
+                    <div class="seat-tag">Seat: ${s.seatId}</div>
+                  </div>
+                </div>
+              `;
+              })
+              .join("")}
+          </div>
+          <script>
+            window.onload = () => {
+              setTimeout(() => {
+                window.print();
+              }, 500);
+            };
+          </script>
+        </body>
+      </html>
+    `;
+
+    printWindow.document.write(html);
+    printWindow.document.close();
   };
 
   return (
@@ -689,7 +782,7 @@ const SeatVerification = () => {
                       </div>
                     </div>
                     <button
-                      onClick={() => downloadCSV(hall)}
+                      onClick={() => handlePrint(hall)}
                       className="px-5 h-10 rounded-2xl border transition-all text-[10px] font-black uppercase tracking-widest flex items-center gap-2 group hover:bg-[var(--primary)] hover:text-white"
                       style={{
                         background: "rgba(255,255,255,0.04)",
@@ -698,11 +791,11 @@ const SeatVerification = () => {
                       }}
                     >
                       <FontAwesomeIcon
-                        icon={faFileCsv}
+                        icon={faPrint}
                         className="group-hover:text-white transition-colors"
                         style={{ color: "var(--primary)" }}
                       />
-                      Export CSV
+                      Print List
                     </button>
                   </div>
 
