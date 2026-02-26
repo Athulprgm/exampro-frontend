@@ -125,8 +125,14 @@ const TeacherProfile = () => {
                 <div className="w-full h-full rounded-full overflow-hidden border-4 border-[var(--primary)]/20 shadow-2xl bg-black/20 ring-4 ring-white/5">
                   <img
                     src={
-                      formData.photo ||
-                      `https://ui-avatars.com/api/?name=${user?.username}&background=random&color=fff&bold=true`
+                      formData.photo
+                        ? formData.photo.startsWith("http") ||
+                          formData.photo.startsWith("data:")
+                          ? formData.photo
+                          : formData.photo.startsWith("/uploads/")
+                            ? formData.photo
+                            : `/uploads/${formData.photo}`
+                        : `https://ui-avatars.com/api/?name=${user?.username}&background=random&color=fff&bold=true`
                     }
                     alt="Profile"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"

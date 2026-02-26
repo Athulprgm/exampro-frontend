@@ -43,6 +43,9 @@ const TeacherAllocation = lazy(
 const CollegeManagement = lazy(
   () => import("./Pages/superAdmin/CollegeManagement"),
 );
+const SuperAdminProfile = lazy(
+  () => import("./Pages/superAdmin/SuperAdminProfile"),
+);
 
 const TeacherDashboard = lazy(() => import("./Pages/teacher/TeacherDashboard"));
 const TeacherStudentManagement = lazy(
@@ -157,6 +160,11 @@ export const routes = [
   {
     path: "/super-admin/colleges",
     element: <CollegeManagement />,
+    role: "superadmin",
+  },
+  {
+    path: "/super-admin/profile",
+    element: <SuperAdminProfile />,
     role: "superadmin",
   },
 ];

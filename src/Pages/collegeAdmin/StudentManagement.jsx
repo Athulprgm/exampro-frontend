@@ -259,7 +259,14 @@ const StudentManagement = () => {
                       <div className="w-32 h-32 rounded-[2rem] bg-white/[0.03] border border-white/5 flex items-center justify-center overflow-hidden transition-all group shadow-inner hover:border-[var(--primary)]/30">
                         {photoPreview ? (
                           <img
-                            src={photoPreview}
+                            src={
+                              photoPreview.startsWith("data:") ||
+                              photoPreview.startsWith("http")
+                                ? photoPreview
+                                : photoPreview.startsWith("/uploads/")
+                                  ? photoPreview
+                                  : `/uploads/${photoPreview}`
+                            }
                             alt="Preview"
                             className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                           />
@@ -561,7 +568,13 @@ const StudentManagement = () => {
                           <div className="relative">
                             {student.photo ? (
                               <img
-                                src={student.photo}
+                                src={
+                                  student.photo.startsWith("http")
+                                    ? student.photo
+                                    : student.photo.startsWith("/uploads/")
+                                      ? student.photo
+                                      : `/uploads/${student.photo}`
+                                }
                                 alt="Student"
                                 className="w-10 h-10 rounded-full object-cover border border-white/10"
                               />

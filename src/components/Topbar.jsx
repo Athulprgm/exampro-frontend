@@ -9,7 +9,6 @@ import {
   faSignOutAlt,
   faEdit,
   faUserGraduate,
-  faBell,
 } from "@fortawesome/free-solid-svg-icons";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -51,7 +50,7 @@ const Topbar = () => {
   const handleEditProfile = () => {
     setShowProfile(false);
     if (user?.role === "superadmin") {
-      navigate("/super-admin/colleges");
+      navigate("/super-admin/profile");
     } else if (user?.role === "student") {
       navigate("/student/profile");
     } else if (user?.role === "teacher") {
@@ -74,13 +73,6 @@ const Topbar = () => {
         </div>
 
         <div className="flex items-center gap-4 md:gap-6">
-          <button className="w-10 h-10 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--primary)] hover:bg-[var(--background-hover)] transition-all relative">
-            <FontAwesomeIcon icon={faBell} />
-            <span className="absolute top-2 right-2 w-2 h-2 bg-rose-500 rounded-full border border-white"></span>
-          </button>
-
-          <div className="h-8 w-[1px] bg-[var(--border)] mx-1 hidden md:block"></div>
-
           <div
             onClick={() => setShowProfile(true)}
             className="flex items-center gap-3 group cursor-pointer hover:opacity-100 transition-all"
@@ -107,8 +99,13 @@ const Topbar = () => {
                 ) : (
                   <img
                     src={
-                      user?.photo ||
-                      `https://ui-avatars.com/api/?name=${collegeName}&background=random&color=fff&bold=true`
+                      user?.photo
+                        ? user.photo.startsWith("http")
+                          ? user.photo
+                          : user.photo.startsWith("/uploads/")
+                            ? user.photo
+                            : `/uploads/${user.photo}`
+                        : `https://ui-avatars.com/api/?name=${collegeName || user?.username}&background=random&color=fff&bold=true`
                     }
                     alt="Profile"
                     className="w-full h-full rounded-full object-cover"
@@ -153,7 +150,13 @@ const Topbar = () => {
                 >
                   {user?.photo ? (
                     <img
-                      src={user.photo}
+                      src={
+                        user.photo.startsWith("http")
+                          ? user.photo
+                          : user.photo.startsWith("/uploads/")
+                            ? user.photo
+                            : `/uploads/${user.photo}`
+                      }
                       alt="Profile"
                       className="w-full h-full rounded-full object-cover"
                     />
@@ -174,7 +177,9 @@ const Topbar = () => {
                 <h3 className="text-xl font-bold text-[var(--text-primary)] tracking-tight mt-4 text-center">
                   {user?.role === "superadmin"
                     ? "System Administrator"
-                    : collegeName || user?.college?.collegeName || "N/A"}
+                    : user?.role === "student" || user?.role === "teacher"
+                      ? user?.username
+                      : collegeName || user?.college?.collegeName || "N/A"}
                 </h3>
                 <p className="text-xs font-bold uppercase tracking-[0.15em] text-[var(--primary)] bg-[var(--primary)]/10 px-3 py-1 rounded-full mt-2">
                   {user?.role || "User"}

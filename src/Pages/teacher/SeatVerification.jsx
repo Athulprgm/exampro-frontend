@@ -23,14 +23,15 @@ import {
 const getProfileImage = (student) => {
   if (!student) return null;
   const raw =
+    student.photo ||
     student.profileImage ||
     student.profile_image ||
     student.avatar ||
-    student.photo ||
     null;
   if (!raw) return null;
   if (raw.startsWith("http")) return raw;
-  return `/api/uploads/${raw}`;
+  if (raw.startsWith("/uploads/")) return raw;
+  return `/uploads/${raw}`;
 };
 
 /* ─────────────────────────────────────────────

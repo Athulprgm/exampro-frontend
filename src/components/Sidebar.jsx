@@ -51,12 +51,13 @@ const Sidebar = ({ mobileOpen, setMobileOpen, collapsed, setCollapsed }) => {
       icon: faClipboardList,
     },
     { path: "/admin/malpractice", label: "Malpractice", icon: faShieldAlt },
-    { path: "/admin/settings", label: "Settings", icon: faCog },
+    { path: "/admin/settings", label: "Profile", icon: faUser },
   ];
 
   const superAdminItems = [
     { path: "/super-admin/dashboard", label: "Dashboard", icon: faThLarge },
     { path: "/super-admin/colleges", label: "Colleges", icon: faUniversity },
+    { path: "/super-admin/profile", label: "Profile", icon: faUser },
   ];
 
   const teacherItems = [

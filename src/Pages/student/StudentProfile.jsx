@@ -102,8 +102,14 @@ const StudentProfile = () => {
                 <div className="w-full h-full rounded-full overflow-hidden border-4 border-[var(--primary)]/20 shadow-xl bg-black/20">
                   <img
                     src={
-                      formData.photo ||
-                      `https://ui-avatars.com/api/?name=${user?.username}&background=random`
+                      formData.photo
+                        ? formData.photo.startsWith("http") ||
+                          formData.photo.startsWith("data:")
+                          ? formData.photo
+                          : formData.photo.startsWith("/uploads/")
+                            ? formData.photo
+                            : `/uploads/${formData.photo}`
+                        : `https://ui-avatars.com/api/?name=${user?.username}&background=random`
                     }
                     alt="Profile"
                     className="w-full h-full object-cover"

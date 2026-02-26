@@ -13,7 +13,7 @@ const AdminLayout = ({ children }) => {
   }, [collapsed]);
 
   return (
-    <div className="flex min-h-screen bg-[var(--background)] text-[var(--text-primary)] selection:bg-[var(--primary)] selection:text-white overflow-hidden">
+    <div className="flex min-h-screen text-[var(--text-primary)] selection:bg-[var(--primary)] selection:text-white overflow-hidden">
       {/* Sidebar Wrapper */}
       <Sidebar
         collapsed={collapsed}

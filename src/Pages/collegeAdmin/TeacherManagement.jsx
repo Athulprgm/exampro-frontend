@@ -250,7 +250,14 @@ const TeacherManagement = () => {
                       <div className="w-32 h-32 rounded-3xl bg-white/[0.03] border border-white/5 flex items-center justify-center overflow-hidden transition-all group shadow-inner relative hover:border-[var(--primary)]/30">
                         {photoPreview ? (
                           <img
-                            src={photoPreview}
+                            src={
+                              photoPreview.startsWith("data:") ||
+                              photoPreview.startsWith("http")
+                                ? photoPreview
+                                : photoPreview.startsWith("/uploads/")
+                                  ? photoPreview
+                                  : `/uploads/${photoPreview}`
+                            }
                             alt="Preview"
                             className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                           />
@@ -488,7 +495,9 @@ const TeacherManagement = () => {
                                 src={
                                   teacher.photo.startsWith("http")
                                     ? teacher.photo
-                                    : `${teacher.photo.startsWith("/") ? "" : "/"}${teacher.photo}`
+                                    : teacher.photo.startsWith("/uploads/")
+                                      ? teacher.photo
+                                      : `/uploads/${teacher.photo}`
                                 }
                                 onError={(e) => {
                                   e.target.onerror = null;

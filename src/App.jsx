@@ -34,10 +34,10 @@ function App() {
       <AuthProvider>
         <ThemeProvider>
           <ConfirmProvider>
-            <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)] font-sans antialiased transition-colors duration-300">
+            <div className="min-h-screen text-[var(--text-primary)] font-sans antialiased transition-colors duration-300">
               <Suspense
                 fallback={
-                  <div className="flex items-center justify-center min-h-screen bg-[var(--background)]">
+                  <div className="flex items-center justify-center min-h-screen">
                     <div className="flex flex-col items-center gap-4">
                       <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
                       <p className="text-sm font-medium animate-pulse text-[var(--muted)]">
