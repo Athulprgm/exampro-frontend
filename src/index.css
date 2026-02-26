@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+
+    --background: #0F0F1A;
+    --background-secondary: #181825;
+    --surface: #1E1E2E;
+    --card: #1E1E2E;
+    --background-hover: #181825;
+
+    --text-primary: #F5F5FF;
+    --text-secondary: #A1A1AA;
+    --text-muted: #71717A;
+
+    --border: #27272A;
+    --divider: #27272A;
+
+    --primary: #7C3AED;
+    --primary-light: #A78BFA;
+    --secondary: #A78BFA;
+    --accent: #8B5CF6;
+
+    --success: #10B981;
+    --error: #EF4444;
+    --warning: #F59E0B;
+    --info: #0EA5E9;
+
+    --radius: 1rem;
+    --font-heading: 'Poppins', sans-serif;
+    --font-sans: 'Inter', sans-serif;
+    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+    --shadow-card: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+@theme {
+    --color-primary: var(--primary);
+    --color-secondary: var(--secondary);
+    --color-accent: var(--accent);
+    --color-background: var(--background);
+    --color-surface: var(--surface);
+    --color-card: var(--card);
+    --color-border: var(--border);
+    --color-text-primary: var(--text-primary);
+    --color-text-secondary: var(--text-secondary);
+    --color-muted: var(--text-muted);
+    --color-danger: var(--error);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-info: var(--info);
+    --font-sans: var(--font-sans);
+    --radius: var(--radius);
+    --shadow-soft: var(--shadow-soft);
+}
+
+body {
+    @apply text-[var(--text-primary)] font-sans antialiased;
+    background-color: var(--background);
+    background-image: url('/exam-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+@layer components {
+
+    .glass {
+        @apply bg-[var(--surface)]/80 backdrop-blur-md border border-[var(--border)] shadow-[var(--shadow-soft)] transition-all duration-300 ease-in-out;
+    }
+
+    .glass-card {
+        @apply bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-8 shadow-[var(--shadow-card)] transition-all duration-300 ease-in-out hover:-translate-y-1;
+    }
+
+    .glass-panel {
+        @apply bg-[var(--card)]/95 backdrop-blur-xl border border-[var(--border)] rounded-[var(--radius)] shadow-[var(--shadow-soft)];
+    }
+
+    .glass-navbar {
+        @apply bg-[#0F0F1A]/80 backdrop-blur-md border-b border-[var(--border)] sticky top-0 z-40 transition-all duration-300;
+    }
+
+    .glass-sidebar {
+        @apply bg-[var(--background-secondary)] border-r border-[var(--border)];
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-bold tracking-wide text-[var(--text-primary)];
+        font-family: var(--font-heading);
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-3 px-6 py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-in-out active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer border focus:outline-none;
+    }
+
+    .btn-primary {
+        @apply bg-[var(--primary)] text-white border-transparent hover:bg-violet-500 shadow-md;
+    }
+
+    .btn-secondary {
+        @apply bg-transparent border-[var(--primary-light)] text-[var(--primary-light)] hover:bg-[var(--primary)]/10;
+    }
+
+    .btn-danger {
+        @apply bg-[var(--error)] text-white border-transparent hover:bg-red-500 shadow-md;
+    }
+
+    .btn-ghost {
+        @apply text-[var(--text-secondary)] border-transparent hover:bg-[var(--background-secondary)] hover:text-[var(--text-primary)];
+    }
+
+    .input-field,
+    .input-glass {
+        @apply w-full h-[48px] bg-[var(--background-secondary)] text-[var(--text-primary)] border border-[var(--border)] rounded-xl px-4 py-3 placeholder-[var(--text-muted)] focus:border-[var(--primary)] focus:outline-none transition-all duration-300 ease-in-out;
+    }
+
+    select.input-glass,
+    select.input-field {
+        @apply appearance-none bg-no-repeat bg-[right_1rem_center];
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23A1A1AA' stroke-width='2'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3e%3c/svg%3e");
+        background-size: 1.25rem;
+    }
+
+    select option {
+        @apply bg-[var(--background)] text-white;
+    }
+
+    .modern-table {
+        @apply w-full border-collapse text-left bg-[var(--card)] rounded-[var(--radius)] overflow-hidden shadow-[var(--shadow-card)] border border-[var(--border)];
+    }
+
+    .modern-table thead {
+        @apply bg-[var(--background-secondary)] text-[var(--text-secondary)] border-b border-[var(--border)];
+        font-family: var(--font-heading);
+    }
+
+    .modern-table th {
+        @apply py-4 px-6 text-xs font-semibold uppercase tracking-widest text-[var(--text-secondary)];
+    }
+
+    .modern-table td {
+        @apply py-4 px-6 text-sm text-[var(--text-primary)] border-b border-[var(--border)] transition-colors duration-300;
+    }
+
+    .modern-table tr:hover td {
+        @apply bg-[var(--background-secondary)];
+    }
+
+    .modern-table tr:last-child td {
+        @apply border-b-0;
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-[var(--background)];
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-[var(--border)] rounded-full border border-[var(--background)] hover:bg-[var(--text-secondary)];
+}
+
+.flex-center {
+    @apply flex items-center justify-center;
+}
+
+.flex-between {
+    @apply flex items-center justify-between;
+}
+
+.grid-layout {
+    @apply grid gap-8;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        background-image: none !important;
+        color: black !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .glass-panel,
+    .glass-card,
+    .glass {
+        background: white !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        color: black !important;
+        margin-bottom: 2rem !important;
+        break-inside: avoid;
+    }
+
+    .TheaterSeatMap {
+        background: white !important;
+        border: 1px solid #ccc !important;
+        padding: 20px !important;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p,
+    span,
+    div {
+        color: black !important;
+    }
+
+    .glass-sidebar,
+    .glass-navbar,
+    .fixed,
+    .fixed-top,
+    .absolute-top {
+        display: none !important;
+    }
+
+    main {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        display: block !important;
+    }
+
+    @page {
+        margin: 1cm;
+        size: auto;
+    }
+}
